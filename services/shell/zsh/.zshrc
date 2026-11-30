@@ -55,6 +55,10 @@ if [[ -S "$HOME/.1password/agent.sock" ]]; then
   export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
 fi
 
+# 1Password CLI: default to the Business account. For Families, pass
+# --account simonnordberg.1password.com.
+export OP_ACCOUNT=hackerman.1password.eu
+
 # --- Go ---
 if command -v go &>/dev/null; then
   export GOPATH="$HOME/go"
