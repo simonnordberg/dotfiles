@@ -6,6 +6,7 @@ Dotfiles repo managed by a simple bash-based installer. Each service is a self-c
 
 - `install.sh` — top-level entry point, runs `bash install.sh services/<name>` for each service
 - `services/<name>/install.sh` — installs one service (packages, config files, etc.)
+- `services/<name>/followup.sh`: optional, runs after all installs; asks for settings that stay out of this repo
 - Config files live alongside their service install script and get copied to `$HOME`
 
 ## Services

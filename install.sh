@@ -6,6 +6,7 @@ SCRIPT_DIR="$(dirname "$(readlink -f "$0")")"
 SERVICES_DIR="$SCRIPT_DIR/services"
 BASE_SERVICES="base shell flatpak"
 MANUAL_SERVICES="aider ollama"
+FOLLOWUPS=()
 
 if [ "$EUID" -eq 0 ]; then
   echo "Do not run as root"
@@ -20,6 +21,9 @@ install_service() {
     echo "Installing $service_dir"
     cd "$service_dir"
     bash install.sh
+    if [ -f followup.sh ]; then
+      FOLLOWUPS+=("$PWD/followup.sh")
+    fi
     cd - >/dev/null
   fi
 }
@@ -50,6 +54,10 @@ main() {
       install_service "$service_path"
     done
   fi
+
+  for followup in "${FOLLOWUPS[@]}"; do
+    bash "$followup"
+  done
 
   echo "Setup completed successfully!"
 }
