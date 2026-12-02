@@ -34,7 +34,8 @@ cp "$AGENT_CONFIG_DIR/CLAUDE.md" "$CLAUDE_DIR/CLAUDE.md"
 if [ "$INSTALL_SKIP_EXTERNAL" != 1 ]; then
   # MCP servers (user scope, available in all projects)
   rm -f "$CLAUDE_DIR/.mcp.json"
-  claude mcp get playwright >/dev/null 2>&1 || claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest
+  claude mcp remove --scope user playwright >/dev/null 2>&1 || true
+  claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest --headless
   claude mcp get linear >/dev/null 2>&1 || claude mcp add --scope user --transport http linear https://mcp.linear.app/mcp
   claude mcp get codebahn >/dev/null 2>&1 || claude mcp add --scope user --transport http codebahn https://codebahn.net/mcp
   claude mcp get codebahn-staging >/dev/null 2>&1 || claude mcp add --scope user --transport http codebahn-staging https://staging.codebahn.net/mcp
