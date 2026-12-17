@@ -83,6 +83,9 @@ output "eDP-1" {
   scale 1
 }
 
+// External monitor layout, written by DMS display settings.
+include optional=true "dms/outputs.kdl"
+
 // Settings that influence how windows are positioned and sized.
 // Find more information on the wiki:
 // https://yalter.github.io/niri/Configuration:-Layout
