@@ -26,6 +26,10 @@ if [ "$INSTALL_SKIP_EXTERNAL" != 1 ] && ! command -v claude >/dev/null 2>&1; the
   sudo npm install -g @anthropic-ai/claude-code
 fi
 
+if [ "$INSTALL_SKIP_EXTERNAL" != 1 ]; then
+  sudo dnf install -y ripgrep fd-find
+fi
+
 mkdir -p "$CLAUDE_DIR/hooks" "$CLAUDE_DIR/agents" "$CLAUDE_DIR/bin" "$CLAUDE_DIR/skills"
 
 cp "$AGENT_CONFIG_DIR/settings.json" "$CLAUDE_DIR/settings.json"
