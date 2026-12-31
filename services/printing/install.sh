@@ -6,3 +6,9 @@ sudo firewall-cmd --permanent --add-service=mdns
 sudo firewall-cmd --reload
 
 sudo systemctl enable --now cups cups-browsed
+
+sudo bash error-policy.sh /etc/cups/cupsd.conf
+sudo systemctl restart cups
+for queue in $(lpstat -e); do
+  sudo lpadmin -p "$queue" -o printer-error-policy=retry-job
+done
