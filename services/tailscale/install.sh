@@ -4,7 +4,8 @@ else
     echo "Tailscale is already installed"
 fi
 
-# Allow local network access when using an exit node (e.g. Mullvad VPN)
+sudo install -Dm644 tailscaled-lan-access.conf /etc/systemd/system/tailscaled.service.d/lan-access.conf
+sudo systemctl daemon-reload
 sudo tailscale set --exit-node-allow-lan-access
 
 mkdir -p "$HOME/.zsh/completions"
