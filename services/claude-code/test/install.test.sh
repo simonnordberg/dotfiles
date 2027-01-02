@@ -121,4 +121,10 @@ out=$(run_install "$C" "$TMP/agent-config-wt" "unused" "$KSRC")
 expect_has "worktree source accepted" "rc=0" "$out"
 expect_file "worktree source installs skills" "$C/skills/x/SKILL.md"
 
+git clone -q --bare "$SRC" "$TMP/agent-config.git"
+C=$TMP/claude6; fresh_claude_dir "$C"
+out=$(run_install "$C" "" "$TMP/agent-config.git" "$KSRC")
+expect_has "default location succeeds" "rc=0" "$out"
+expect_file "default location is in the workspace" "$TMP/home/code/codebahn/agent-config/CLAUDE.md"
+
 [ "$fails" -eq 0 ] && echo "all install tests passed" || { echo "$fails failure(s)"; exit 1; }

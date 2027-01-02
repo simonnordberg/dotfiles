@@ -3,7 +3,7 @@
 set -u
 cd "$(dirname "$0")/.."
 
-AGENT_CONFIG=${AGENT_CONFIG:-$HOME/code/agent-config}
+AGENT_CONFIG=${AGENT_CONFIG:-$HOME/code/codebahn/agent-config}
 
 if [ -d "$AGENT_CONFIG" ]; then
   bash "$AGENT_CONFIG/bin/wt.test.sh"

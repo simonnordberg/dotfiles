@@ -4,7 +4,7 @@
 set -euo pipefail
 SCRIPT_DIR="$(dirname "$(readlink -f "$0")")"
 
-AGENT_CONFIG_DIR=${AGENT_CONFIG_DIR:-$HOME/code/agent-config}
+AGENT_CONFIG_DIR=${AGENT_CONFIG_DIR:-$HOME/code/codebahn/agent-config}
 AGENT_CONFIG_URL=${AGENT_CONFIG_URL:-git@codebahn.net:codebahn/agent-config.git}
 KNOWLEDGE_DIR=${KNOWLEDGE_DIR:-$HOME/code/agent-knowledge}
 KNOWLEDGE_URL=${KNOWLEDGE_URL:-git@codebahn.net:simon/agent-knowledge.git}
